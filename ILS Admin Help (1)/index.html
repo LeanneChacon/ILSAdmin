@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILS Admin Help</title>
+<meta name="claude:search" content="A searchable help center for staff who use the ILS admin panel. It explains, step by step, how to reset student passwords, add teachers, change levels, unpair users, approve course completions, handle book and address requests, and manage placement tests. A sidebar of articles, a search box, a map of the admin menu, a glossary and a list of open questions. Also called a knowledge base, help desk, or admin manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact reference manual for admin staff
+   IDEA a printed operations binder: tabbed sections, numbered procedures, margin notes
+   PICTURE a drawn replica of the admin panel's left menu, each item linking to its tasks
+   COLOUR ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e for "check this" flags
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT laptop: sidebar of articles left, article right; phone: search, list, then article */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0c2f3d);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3f5d69,#9cc0cc);--line:light-dark(#b9dbe6,#1d4757);--pink:#ff2e7e;--pinkbg:light-dark(#ffe3ee,#3a1426);--menu:#06222e;--menuink:#dff1f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:block;text-decoration:none;padding:0 8px 16px}
+.brand h1{font-size:24px}
+.brand p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.search{position:relative;margin:0 0 16px}
+.search input{width:100%;font-size:16px;padding:11px 12px 11px 38px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--soft)}
+.grp{margin:14px 8px 4px;font-size:13px;font-weight:600;color:var(--soft)}
+.nav a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px;line-height:1.35}
+.nav a:hover{background:var(--bg)}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.nav .empty{padding:8px 10px;color:var(--soft);font-size:14px}
+.main{padding:clamp(24px,4vw,56px) max(4vw,16px);max-width:980px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.nav{max-height:280px;overflow-y:auto}}
+</style>
+<div class="shell">
+<aside class="side">
+  <a class="brand" href="#home"><h1>ILS Admin Help</h1><p>How-to guides for the Intercambio Learning System admin panel</p></a>
+  <label class="search"><span style="position:absolute;left:-9999px">Search guides</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search, e.g. password, level, book" autocomplete="off">
+  </label>
+  <nav class="nav" id="nav"></nav>
+</aside>
+
+<main class="main" id="main"></main>
+</div>
+
+<style>
+.crumb{font-size:14px;color:var(--soft);margin:0 0 10px}
+.art h2{font-size:clamp(32px,4.4vw,46px);text-wrap:balance;margin-bottom:14px}
+.lead{font-size:18px;max-width:62ch;margin:0 0 22px}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 28px;font-size:14px}
+.path span{background:var(--menu);color:var(--menuink);padding:5px 10px;border-radius:6px;font-weight:500}
+.path i{font-style:normal;color:var(--soft)}
+.sec{margin:0 0 30px}
+.sec h3{font-size:20px;margin:0 0 12px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);font:700 18px "Space Grotesk",sans-serif;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+ol.steps b{font-weight:600}
+ul.notes{margin:0;padding-left:20px;max-width:68ch}
+ul.notes li{margin:0 0 8px}
+.flag{background:var(--pinkbg);border-left:4px solid var(--pink);border-radius:0 12px 12px 0;padding:16px 20px}
+.flag h3{display:flex;gap:8px;align-items:center}
+.flag h3::before{content:"?";width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:15px}
+.flag ul{margin:0;padding-left:20px}
+.flag li{margin:0 0 6px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.pager a{text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px;font-size:15px}
+.pager a:hover{border-color:var(--ink)}
+.shot{margin:12px 0 4px}
+.shot a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.copy{margin-left:8px;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer;vertical-align:middle}
+</style>
+
+<style>
+.home h2{font-size:clamp(32px,4.6vw,48px);text-wrap:balance;max-width:20ch;margin-bottom:12px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start;margin:26px 0 36px}
+.panel{background:var(--menu);color:var(--menuink);border-radius:16px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.panel .bar{display:flex;gap:6px;margin:0 0 14px}
+.panel .bar i{width:10px;height:10px;border-radius:50%;background:#2b5566}
+.panel .url{font-size:12px;color:#8fb6c3;margin:0 0 14px;overflow-wrap:anywhere}
+.mi{font:500 15px "Space Grotesk",sans-serif;padding:8px 10px;border-radius:8px;background:#0f3a4a;margin:0 0 6px}
+.mi.off{background:transparent;color:#7fa3b0;font-weight:400;font-size:14px;padding:4px 10px;margin:0 0 2px}
+.sub{list-style:none;margin:0 0 10px;padding:0 0 0 14px;border-left:2px solid #2b5566;margin-left:12px}
+.sub a{display:block;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:14px}
+.sub li.off{padding:6px 10px;font-size:14px;color:#7fa3b0}
+.sub a:hover{background:var(--pink);color:#fff}
+.howto h3{font-size:20px;margin:0 0 10px}
+.howto p{margin:0 0 12px;max-width:60ch}
+.legend{display:grid;gap:10px;margin:16px 0 0}
+.legend div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.legend em{font-style:normal;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cards a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.cards a:hover{border-color:var(--ink)}
+.cards b{display:block;font:600 17px "Space Grotesk",sans-serif;margin:0 0 4px}
+.cards small{color:var(--soft);font-size:14px}
+@media(max-width:700px){.mapwrap{grid-template-columns:1fr}}
+.gl{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gl dt,.gl dd{margin:0;padding:12px 16px;border-top:1px solid var(--line)}
+.gl dt{font-weight:600}
+.gl dt:first-of-type,.gl dt:first-of-type+dd{border-top:0}
+@media(max-width:600px){.gl{grid-template-columns:1fr}.gl dd{border-top:0;padding-top:0}}
+.oq h3{font-size:18px;margin:22px 0 8px}
+.oq h3 a{text-decoration:none}
+.oq h3 a:hover{text-decoration:underline}
+</style>
+
+<script>
+{
+const LOGIN = 'https://ils.intercambio.org/admin/dashboard';
+const loginStep = `<b>Log in</b> at the admin dashboard (see <a href="#log-in">Logging in</a>).`;
+
+const A = [
+{id:'log-in',g:'Start here',t:'Logging in to the admin panel',path:['Admin dashboard'],
+ lead:'Every task in this guide starts from the ILS admin dashboard. Log in once, then use the menu on the left side of the screen to reach each area.',
+ steps:[`Open your browser and go to <a href="${LOGIN}" target="_blank" rel="noopener">${LOGIN}</a><button class="copy" data-copy="${LOGIN}">Copy link</button> If you aren’t logged in yet, it takes you to the sign-in page.`,`Enter your <b>admin username</b> (your email address) and <b>password</b>.`,`Click <b>Sign in</b>. The Admin Dashboard opens, with totals for payments, teachers and students, recent notifications, and the main menu on the left.`],
+ shots:[[1,'img/approval-0.jpg','The admin sign-in page. The written manual calls the button “Login”; on screen it says “Sign in.”'],[2,'img/dashboard.jpg','The Admin Dashboard after signing in.']],
+ know:['<b>Can’t log in, locked out, or need admin access?</b> Email <a href="mailto:Paul@intercambio.org">Paul@intercambio.org</a> (Paul@intercambio.org). Paul contacts TechSaga, the company that supports ILS.','This guide covers five areas of the left menu: Placement Manager, Student Manager, Teacher Manager, Pairing Management and Finish Current Course Approvals. The <a href="#home">menu map</a> shows which tasks live under each one, and which menu items don’t have guides yet.'],
+ open:[]},
+
+{id:'reset-password',g:'Students',t:'Send a student a password reset link',path:['Student Manager','Student’s List'],
+ lead:'Use this when a student can’t log in or has forgotten their password. The reset link goes to the email address the student registered with in ILS; you never see or set their password yourself.',
+ steps:[loginStep,`In the left menu, open <b>Student Manager</b>, then <b>Student’s List</b>.`,`Type the student’s name in the <b>Search</b> box so their row shows in the list.`,`Click the yellow <b>Reset Password</b> button at the top of the list.`],
+ shots:[[1,'img/student-list.jpg','The Students list, with the + Add Student, Student’s Waiting List and Reset Password buttons along the top.'],[2,'img/student-search.jpg','The list filtered to one student after searching.']],
+ know:['The link goes to the email the student registered in ILS. If they don’t get it, check that email address on their record first.','Teachers are reset the same way, from the Reset Password button above the Teacher’s List.'],
+ open:['Do you need to tick the checkbox beside the student before clicking Reset Password? The button sits above the whole list, not in the student’s row.','Does a confirmation message appear after clicking Reset Password?','How long does the link stay valid?']},
+
+{id:'student-records',g:'Students',t:'View and edit student records',path:['Student Manager','Student’s List'],
+ lead:'The student list holds every student account. From here you can add a student, look up their details, update them, or remove them.',
+ steps:[loginStep,`In the left menu, open <b>Student Manager</b>, then <b>Student’s List</b> (also called Student Listing).`,`Narrow the list with <b>Select status</b>, <b>Select class type</b> or the <b>Search</b> box.`,`Use the icons in the student’s <b>Actions</b> column to <b>view</b>, <b>edit</b> or <b>delete</b> the record. To create a new student, click <b>+ Add Student</b> at the top.`],
+ shots:[[3,'img/student-actions.jpg','The Students list. Each row ends with its action icons.']],
+ know:['A record holds the student’s first and last name, phone, email, address, gender, first language, country of origin and availability. On the forms, required fields are marked with an asterisk (*).','<b>Mark a student Inactive instead of deleting them.</b> Deleting removes the student from all records, including pairings and history, and can’t be undone.','The original manual described this as “CRUD operations” — that just means Create, Read, Update and Delete: add, view, edit and remove.'],
+ open:[]},
+
+{id:'student-workflow',g:'Students',t:'Approve or reject a student workflow change',path:['Student Manager','Student’s Workflow Change'],
+ lead:'When a student asks for a change that needs admin sign-off, their request appears on the workflow change page. You review it, then approve or reject it.',
+ steps:[loginStep,`In the left menu, open <b>Student Manager</b>, then <b>Student’s Workflow Change</b>. The <b>Student Change Workflow Details</b> page opens.`,`Find the student’s request and click the <b>hourglass icon</b> in the <b>Action</b> column.`,`Review the details in the pop-up carefully.`,`Click <b>Approve</b>, or <b>Reject</b> if you don’t want the change to go ahead. When asked “Are you sure you want to change the student’s workflow?”, click <b>Yes</b>. A confirmation message appears and the student’s workflow status updates.`],
+ shots:[[4,'img/student-workflow.jpg','The confirmation pop-up after you choose an action.']],
+ know:['<b>Approvals can’t be undone.</b> Check the details before you click Yes.','<b>Use Reject rather than ignoring a request.</b> Rejecting keeps a record of the decision, and nothing changes for the student or teacher.','Statuses can’t be changed by hand; they update only through actions like this one.','Teacher requests work the same way: see <a href="#teacher-workflow">Approve or reject a teacher workflow change</a>.'],
+ open:['What counts as a “workflow change” (for example: a schedule change, a program change, pausing classes)?']},
+
+{id:'book-request',g:'Students',t:'Handle a new book request',path:['Student Manager','New Book Request'],
+ lead:'Students can ask for their next book in ILS. You check the request in ILS, then order the book in Salesforce, which is where book mailing is handled.',
+ steps:[loginStep,`In the left menu, open <b>Student Manager</b>, then <b>New Book Request</b>.`,`Find the student’s request in the list. Use the <b>Search</b> box if the list is long.`,`Click the <b>eye icon</b> in the <b>Actions</b> column. A pop-up shows the request: <b>Student</b>, <b>City</b>, <b>State</b>, <b>ZipCode</b>, <b>Book Name</b>, <b>Comment</b>, <b>Address</b> and <b>Created At</b>. Close it when you’re done.`,`<b>Order the book in Salesforce:</b> open the student’s contact record and fill in the <b>Ship Book</b> field. This puts the book on the report of books to be mailed.`],
+ shots:[[3,'img/book-request.jpg','The New Book Request Details pop-up.']],
+ know:['Viewing the request in ILS doesn’t send anything. The book only goes out once the <b>Ship Book</b> field is filled in on the student’s Salesforce contact record.','Books are mailed once a week, so let the student know there may be a short wait.'],
+ open:[]},
+
+{id:'address-change',g:'Students',t:'Review zip code and address changes',path:['Student Manager','Address / Zip Code Change'],
+ lead:'Students who change their zip code appear in a log so you can see what changed, when and why.',
+ steps:[loginStep,`In the left menu, open <b>Student Manager</b>, then <b>Address / Zip Code Change</b>. The page that opens is titled <b>Zip Code Change Logs</b>.`,`Each row shows the <b>Student Name</b>, <b>Student Email</b>, <b>Requested By</b>, <b>Reason</b>, new <b>ZipCode</b> and <b>Created Date</b>.`,`To find one student, type their name or email in the <b>Search</b> box.`],
+ shots:[[2,'img/zip-logs.jpg','The Zip Code Change Logs page.']],
+ know:['<b>In-person students:</b> a move can affect their pairing. The student needs to request a zip code change, and may need to switch programs.'],
+ open:['The menu says “Address” but the log shows only zip codes. Are full address changes recorded anywhere in ILS?']},
+
+{id:'add-teacher',g:'Teachers',t:'Add a teacher manually',path:['Teacher Manager','Teacher’s List'],
+ lead:'Use this to create a teacher account yourself. The teacher then sets their own password from a reset email you send.',
+ steps:[loginStep,`In the left menu, open <b>Teacher Manager</b>, then <b>Teacher’s List</b>.`,`Click <b>Add Teacher</b> at the top of the list.`,`Fill in the form and click <b>Save</b>. Fields marked with an asterisk (*) are required.`,`Send the new teacher a password reset email: find them in Teacher’s List and click the yellow <b>Reset Password</b> button at the top.`],
+ shots:[[2,'img/teacher-list.jpg','Teacher’s List, with the Add Teacher and Reset Password buttons at the top.'],[3,'img/add-teacher-form.jpg','The top of the Add Teacher form.']],
+ know:['The form asks for first and last name, phone, email, address, gender, the 6-month commitment, first language, country of origin and availability. The screenshot also shows password, birth date, “How did you hear about us?”, and checkboxes for the volunteer information page and text message consent.','Don’t skip the last step: without the reset email the teacher has no way to log in.'],
+ open:[]},
+
+{id:'teacher-records',g:'Teachers',t:'View and edit teacher records',path:['Teacher Manager','Teacher’s List'],
+ lead:'The teacher list holds every teacher account. From here you can add, view, edit or remove a teacher.',
+ steps:[loginStep,`In the left menu, open <b>Teacher Manager</b>, then <b>Teacher’s List</b> (also called Teacher Listing).`,`Use the <b>Search</b> box to find the teacher, then use the actions in their row to <b>view</b>, <b>edit</b> or <b>delete</b> the record. To add someone new, follow <a href="#add-teacher">Add a teacher manually</a>.`],
+ shots:[[1,'img/teacher-records.jpg','Teacher’s List, showing first name, last name, email, phone, type and level.']],
+ know:['A record holds the teacher’s first and last name, phone, email, address, gender, 6-month commitment, first language, country of origin and availability.','<b>Mark a teacher Inactive instead of deleting them.</b> Deleting removes the teacher from all records, including their pairings, and can’t be undone.','“CRUD operations” in the original manual means add, view, edit and delete.'],
+ open:[]},
+
+{id:'teacher-workflow',g:'Teachers',t:'Approve or reject a teacher workflow change',path:['Teacher Manager','Teacher’s Workflow Change'],
+ lead:'Teacher requests that need admin sign-off land on the teacher workflow change page. It works exactly like the student version.',
+ steps:[loginStep,`In the left menu, open <b>Teacher Manager</b>, then <b>Teacher’s Workflow Change</b>. The <b>Teacher Change Workflow Details</b> page opens.`,`Find the teacher and click the <b>hourglass icon</b> in the <b>Action</b> column.`,`Check all the details in the pop-up.`,`Click <b>Approve</b>, or <b>Reject</b> if you don’t want the change to go ahead. When asked “Are you sure you want to change the teacher’s workflow?”, click <b>Yes</b>. A confirmation message appears and the teacher’s workflow status updates.`],
+ shots:[[4,'img/teacher-workflow.jpg','The confirmation pop-up after you choose an action.']],
+ know:['<b>Approvals can’t be undone.</b>','Use Reject rather than ignoring a request: it keeps a record, and nothing changes for the teacher or student.','See also <a href="#student-workflow">Approve or reject a student workflow change</a>.'],
+ open:['What kinds of teacher requests appear here?']},
+
+{id:'change-level',g:'Pairings and levels',t:'Change a student’s level',path:['Pairing Management','1:1 Pairings'],
+ lead:'Move a paired student to a different course level directly, for example if they were placed at the wrong level.',
+ steps:[loginStep,`In the left menu, open <b>Pairing Management</b>, then choose <b>1:1 Pairings</b>. The <b>Pairing User Data</b> list opens.`,`Find the student (use <b>Search</b>) and scroll right to the end of their row.`,`Click the icon in the <b>Change Level</b> column.`,`In the <b>Select Level</b> pop-up, choose the new level and click <b>Submit</b>.`],
+ shots:[[2,'img/pairing-data.jpg','Pairing User Data. The Change Level and Change Status columns are at the far right.'],[4,'img/select-level.jpg','The Select Level pop-up.']],
+ know:['To move a student up one level because they finished a course, use <a href="#course-approval">Finish Current Course approvals</a> instead — approving there moves them to the next level automatically.','Levels in order: Intro, 1L, 1R, 2L, 2R, 3L, 3R, 4L, 4R, 5L, 5R, then Level 6 (Advanced Conversation and Grammar Practice). See the <a href="#glossary">glossary</a>.','The change shows in ILS right away, but it can take a few hours to reach Salesforce. Transfers run three times a day.'],
+ open:['Does changing a student’s level affect their current pairing or teacher?']},
+
+{id:'unpair',g:'Pairings and levels',t:'Unpair a student and teacher',path:['Pairing Management','1:1 Pairings'],
+ lead:'Ending a 1:1 pairing removes the link between a student and their teacher. You do it with the Change Status icon on the pairings page. It can’t be undone.',
+ steps:[loginStep,`In the left menu, open <b>Pairing Management</b>, then choose <b>1:1 Pairings</b> from the dropdown.`,`Find the pairing and click the icon in the <b>Change Status</b> column.`,`A pop-up asks whether you’re sure you want to unpair. Click <b>Yes</b> to unpair, or <b>Cancel</b> to close without changing anything.`,`The pair is removed and the <b>Pair Status</b> column updates.`],
+ shots:[[1,'img/pairing-menu.jpg','Pairing Management in the left menu, with 1:1 Pairings underneath.'],[2,'img/change-status.jpg','The Change Status icon, at the far right of the row.'],[3,'img/unpair-confirm.jpg','The unpair confirmation pop-up.']],
+ know:['<b>Unpairing can’t be reversed.</b> If it was a mistake, the student and teacher have to be paired again.','If the student and teacher stay <b>Active</b>, they go back into the pool and can be paired with someone new.','Pair Status can’t be changed by hand. Unpairing is the only change you make from this column.','The original manual described the Change Status click twice in a row, and called the section both “Unpair a Student” and “Unpair Teacher.” It is a single click, and it ends the pairing for both people.'],
+ open:['Are the student and teacher notified when they’re unpaired?']},
+
+{id:'course-approval',g:'Course approvals',t:'Approve or reject a finished course',path:['Finish Current Course Approvals','1:1 Course'],
+ lead:'When a 1:1 pair finishes a course, a request appears for you to confirm. Approving moves the student up to the next level; rejecting leaves everything as it is.',
+ steps:[loginStep,`In the left menu, click <b>Finish Current Course Approvals</b>, then choose <b>1:1 Course</b> from the options underneath it. The <b>Course Approval</b> page opens.`,`The list shows every 1:1 course waiting for approval. Each row has the <b>Student Name</b>, <b>Student Email</b>, <b>Teacher Name</b>, <b>Teacher Email</b>, <b>Level</b>, <b>Request</b> (it reads “Finished current course”), <b>Created Date</b> and <b>Actions</b>. Use the <b>Search</b> box above the list to find a student, and <b>Previous</b> / <b>Next</b> below it to see more.`,`<b>To approve:</b> scroll right to the <b>Actions</b> column, open the dropdown for that course and choose <b>Approve</b>. The student moves up to the next level: Intro becomes 1L, 1L becomes 1R, and so on through the course level sequence.`,`<b>To reject:</b> open the same dropdown and choose <b>Reject</b>. Nothing changes: the teacher and student stay paired, and the student keeps their current level.`],
+ shots:[[1,'img/approval-1.jpg','Finish Current Course Approvals in the left menu, with 1:1 Course underneath it. Each Actions dropdown offers Select, Reject and Approve.'],[2,'img/approval-2.jpg','The Course Approval list, with the Actions column highlighted.'],[3,'img/approval-3.jpg','The Level column, which changes when a course is approved.'],[4,'img/approval-4.jpg','A row set to Reject.']],
+ know:['<b>Your choice takes effect as soon as you select it, and it can’t be reversed.</b> There is no separate save step.','Changes reach Salesforce up to a few hours later. Transfers run three times a day.','Levels run Intro, 1L, 1R, 2L, 2R, 3L, 3R, 4L, 4R, 5L, 5R, then Level 6 (Advanced Conversation and Grammar Practice). Level 6 has several optional materials. A student who finishes it has completed everything available in ILS.','<b>Group Courses</b>, also under this menu, look and work the same way.','Approving is how a student normally moves up a level. Use <a href="#change-level">Change a student’s level</a> only for corrections.'],
+ open:['Are the student and teacher notified when a course is approved or rejected?']},
+
+{id:'placement-levels',g:'Placement test',t:'Manage placement levels',path:['Placement Manager','Placement Level'],
+ lead:'Placement levels are the levels a new student can be placed into by the placement test. You can add, view, edit and delete them here.',
+ steps:[loginStep,`In the left menu, open <b>Placement Manager</b>, then <b>Placement Level</b>. The <b>Placement Level List</b> opens; use the <b>Search</b> box to find a level, and the page numbers at the bottom to see more.`,`<b>To add a level:</b> click <b>+ Add Placement Level</b>, fill in the required fields (such as Level Name, Description and Status) and click <b>Save</b>. The new level appears in the list with its Created At date.`,`<b>To view a level:</b> click the <b>eye</b> icon in the Action column.`,`<b>To edit a level:</b> click the <b>pencil</b> icon, change the fields and click <b>Save</b>.`,`<b>To delete a level:</b> click the red <b>trash</b> icon and confirm.`],
+ shots:[[1,'img/placement-levels.jpg','The Placement Level List, with view, edit and delete icons in the Action column.']],
+ know:['<b>Deleting a level can’t be undone.</b> Check with your team before deleting one.','The original step heading said “Placement Level Score” but the menu item is “Placement Level.”'],
+ open:['The full list of fields on the placement level form, and which are required.','What the Status options are for a placement level.','What deleting a level does to students already placed in it.']},
+
+{id:'placement-records',g:'Placement test',t:'Review submitted placement tests',path:['Placement Manager','Submitted Placement Records'],
+ lead:'See which students have taken the placement test and check their answers against the correct ones.',
+ steps:[loginStep,`In the left menu, open <b>Placement Manager</b>, then <b>Submitted Placement Records</b>.`,`The list shows every student who has attempted the test, with their <b>Student Name</b>, <b>Email</b> and <b>Test Details</b>. Use the <b>Search</b> box to find one student.`,`Click the <b>eye</b> icon on the student’s row. Their answers open in a new browser tab.`,`The <b>Placement Questions Submitted Records</b> page lists each question with its options, the student’s answer and the <b>Correct Answer</b>, so you can see what they got right or wrong.`],
+ shots:[[3,'img/placement-answers.jpg','A student’s submitted answers. Questions they skipped are marked “Not Attempted.”']],
+ know:['Questions the student didn’t answer are marked <b>Not Attempted</b>.','The original section was titled “Submitted Student Record”; the menu item is “Submitted Placement Records.”'],
+ open:['What the Test Details column shows (score, date, level, attempt number?).','Whether results can be edited or exported.']}
+];
+
+const GLOSS = [
+ ['Admin panel','The staff side of ILS, at ils.intercambio.org/admin. Students and teachers use a separate site.'],
+ ['TechSaga','The company that supports ILS. Staff reach them through Paul@intercambio.org.'],
+ ['Salesforce','Intercambio’s contact database. ILS sends changes to it three times a day, and books are ordered there with the Ship Book field.'],
+ ['1:1 pairing','One student matched with one teacher for a course.'],
+ ['Level','The course a student is in, in this order: Intro, 1L, 1R, 2L, 2R, 3L, 3R, 4L, 4R, 5L, 5R, then Level 6 (Advanced Conversation and Grammar Practice). Finishing Level 6 completes all the material in ILS.'],
+ ['Active / Inactive','Whether a student or teacher is currently taking part. Mark someone Inactive instead of deleting them. Active people who are unpaired go back into the pool to be paired again.'],
+ ['Finish Current Course request','A request created when a pair finishes a course. Approving it moves the student to the next level.'],
+ ['Workflow change','A student or teacher request that needs an admin’s approval before it takes effect.'],
+ ['Placement level','A level the placement test can assign to a new student.'],
+ ['CRUD','Create, Read, Update, Delete: add, view, edit and remove records.'],
+ ['Hourglass icon','Opens a pending workflow request for review.'],
+ ['Eye icon','Opens a read-only view of a record or request.']
+];
+
+const UNCOVERED = ['Dashboard','Login Users','PickList','Courses','Terms & Enrollments'];
+const UNCOVERED_AFTER = ['Payment Manager','Certifications','Attendance','Support'];
+const MENU = [
+ ['Placement Manager',[['Configure Placement Test'],['Placement Level','placement-levels'],['Submitted Placement Records','placement-records']]],
+ ['Student Manager',[['Student’s List','reset-password','Reset password'],['Student’s List','student-records','Add, edit or delete students'],['Inspection Address Review'],['Student’s Waitlist'],['Student’s Workflow Change','student-workflow'],['New Book Request','book-request'],['Address / Zip Code Change','address-change'],['IP Specific Teacher Approval']]],
+ ['Teacher Manager',[['Teacher’s List','add-teacher','Add a teacher'],['Teacher’s List','teacher-records','Edit or delete teachers'],['Teacher’s Workflow Change','teacher-workflow']]],
+ ['Pairing Management',[['Group Pairings'],['1:1 Pairings','change-level','Change level'],['1:1 Pairings','unpair','Unpair'],['Force Match'],['1:1 Batch Details']]],
+ ['Finish Current Course Approvals',[['Group Courses'],['1:1 Course','course-approval']]]
+];
+
+const byId = Object.fromEntries(A.map(a=>[a.id,a]));
+const groups = [...new Set(A.map(a=>a.g))];
+const nav = document.getElementById('nav'), main = document.getElementById('main'), q = document.getElementById('q');
+const strip = s => s.replace(/<[^>]+>/g,' ');
+const hay = a => (a.t+' '+a.g+' '+a.path.join(' ')+' '+a.lead+' '+a.steps.join(' ')+' '+a.know.join(' ')).toLowerCase();
+
+function drawNav(){
+  const term = q.value.trim().toLowerCase();
+  const cur = location.hash.slice(1) || 'home';
+  const words = term.split(/\s+/).filter(Boolean);
+  const hit = a => words.every(w => strip(hay(a)).includes(w));
+  let html = '';
+  if(!term) html += `<a href="#home" ${cur==='home'?'aria-current="page"':''}>Overview and menu map</a>`;
+  let n = 0;
+  for(const g of groups){
+    const list = A.filter(a=>a.g===g && (!term || hit(a)));
+    if(!list.length) continue;
+    n += list.length;
+    html += `<div class="grp">${g}</div>` + list.map(a=>`<a href="#${a.id}" ${cur===a.id?'aria-current="page"':''}>${a.t}</a>`).join('');
+  }
+  if(!term){ html += `<div class="grp">Reference</div><a href="#glossary" ${cur==='glossary'?'aria-current="page"':''}>Glossary</a><a href="#open-questions" ${cur==='open-questions'?'aria-current="page"':''}>Open questions</a>`; }
+  if(term && !n) html = `<div class="empty">No guides match “${term.replace(/[&<>"']/g,'')}”. Try a shorter word, such as “level” or “book”.</div>`;
+  nav.innerHTML = html;
+}
+
+function article(a){
+  const i = A.indexOf(a), prev = A[i-1], next = A[i+1];
+  return `<article class="art">
+   <p class="crumb">${a.g}</p>
+   <h2>${a.t}</h2>
+   <p class="lead">${a.lead}</p>
+   <div class="path" aria-label="Where to find it"><i>Menu:</i>${a.path.map(p=>`<span>${p}</span>`).join('<i>›</i>')}</div>
+   <section class="sec"><h3>Steps</h3><ol class="steps">${a.steps.map((s,i)=>`<li><div>${s}${(a.shots||[]).filter(x=>x[0]===i).map(x=>`<figure class="shot"><a href="${x[1]}" target="_blank" rel="noopener"><img src="${x[1]}" alt="${x[2].replace(/"/g,'&quot;')}" loading="lazy"></a><figcaption>${x[2]}</figcaption></figure>`).join('')}</div></li>`).join('')}</ol></section>
+   ${a.know.length?`<section class="sec"><h3>Good to know</h3><ul class="notes">${a.know.map(k=>`<li>${k}</li>`).join('')}</ul></section>`:''}
+   ${a.open.length?`<section class="sec flag"><h3>Still to confirm</h3><ul>${a.open.map(o=>`<li>${o}</li>`).join('')}</ul></section>`:''}
+   <div class="pager">${prev?`<a href="#${prev.id}">‹ ${prev.t}</a>`:'<span></span>'}${next?`<a href="#${next.id}">${next.t} ›</a>`:''}</div>
+  </article>`;
+}
+
+function home(){
+  const dim = list => list.map(m=>`<div class="mi off">${m.replace('&','&amp;')}</div>`).join('');
+  const panel = dim(UNCOVERED) + MENU.map(([m,subs])=>`<div class="mi">${m}</div><ul class="sub">${subs.map(([s,id,label])=>id?`<li><a href="#${id}">${s}${label?` — ${label}`:''}</a></li>`:`<li class="off">${s}</li>`).join('')}</ul>`).join('') + dim(UNCOVERED_AFTER);
+  return `<div class="home">
+   <h2>Everything you need to run the ILS admin panel</h2>
+   <p class="lead">Step-by-step guides for every admin task, organized the way the panel’s own menu is. Click a menu item to open its guide, or search from the box on the left.</p>
+   <div class="mapwrap">
+     <div class="panel" aria-label="Map of the admin menu"><div class="bar"><i></i><i></i><i></i></div><p class="url">ils.intercambio.org/admin/dashboard</p>${panel}</div>
+     <div class="howto">
+       <h3>How each guide is laid out</h3>
+       <p>Every guide gives the menu path first, then numbered steps, then anything worth knowing. Anything still to be confirmed is flagged in pink.</p>
+       <div class="legend">
+         <div><em style="background:var(--menu);color:var(--menuink)">›</em><span>Dark tags show where to click in the left menu.</span></div>
+         <div><em style="background:var(--ink);color:var(--bg)">1</em><span>Numbered steps, in order.</span></div>
+         <div><em style="background:transparent;color:var(--soft);border:1px dashed var(--line)">–</em><span>Faded menu items are in the panel but don’t have guides yet.</span></div>
+         <div><em style="background:var(--pink);color:#fff">?</em><span>Details still to confirm. All of them are collected in <a href="#open-questions">Open questions</a>.</span></div>
+       </div>
+     </div>
+   </div>
+   <h3 style="font-size:20px;margin:0 0 14px">All guides</h3>
+   <div class="cards">${A.map(a=>`<a href="#${a.id}"><b>${a.t}</b><small>${a.path.join(' › ')}</small></a>`).join('')}</div>
+  </div>`;
+}
+
+function glossary(){
+  return `<article class="art"><p class="crumb">Reference</p><h2>Glossary</h2><p class="lead">Terms and icons used in the admin panel and in these guides.</p><dl class="gl">${GLOSS.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></article>`;
+}
+
+function openQs(){
+  const total = A.reduce((n,a)=>n+a.open.length,0);
+  return `<article class="art oq"><p class="crumb">Reference</p><h2>Open questions</h2><p class="lead">${total} details still to confirm with the team or TechSaga, grouped by task.</p>${A.filter(a=>a.open.length).map(a=>`<h3><a href="#${a.id}">${a.t}</a></h3><ul class="notes">${a.open.map(o=>`<li>${o}</li>`).join('')}</ul>`).join('')}</article>`;
+}
+
+function route(){
+  const id = location.hash.slice(1) || 'home';
+  main.innerHTML = byId[id] ? article(byId[id]) : id==='glossary' ? glossary() : id==='open-questions' ? openQs() : home();
+  document.title = byId[id] ? byId[id].t + ' · ILS Admin Help' : 'ILS Admin Help';
+  drawNav();
+  if(location.hash) main.scrollIntoView({block:'start'});
+}
+
+q.addEventListener('input', drawNav);
+q.addEventListener('keydown', e=>{ if(e.key==='Enter'){ const f = nav.querySelector('a'); if(f) location.hash = f.getAttribute('href'); }});
+main.addEventListener('click', e=>{
+  const b = e.target.closest('.copy'); if(!b) return;
+  e.preventDefault();
+  navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1500)}).catch(()=>{b.textContent='Copy failed'});
+});
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
